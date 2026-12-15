@@ -34,17 +34,21 @@ grant insert on public.eventos to anon;
 -- Sem políticas de select, update ou delete: com a chave pública ninguém lê nem apaga.
 revoke select, update, delete on public.eventos from anon, authenticated;
 
--- Para analisar (no SQL Editor): uma linha por escolha, com a latência.
+-- Para analisar (no SQL Editor): uma linha por resposta, com o que foi (postura), o que a pessoa achou (achou) e a latência.
 -- As colunas mudaram a 15 dez 2026 (versão com rondas): apagar a vista antiga antes de a criar outra vez.
+-- achou vem do evento «autoavaliacao» da mesma partida, e fica vazio se a pessoa saiu antes de verificar.
 drop view if exists public.escolhas;
-create view public.escolhas as
-select sessao, codigo, cenario, partida, ordem, momento,
-       dados->>'no'       as no,
-       dados->>'texto'    as texto,
-       dados->>'postura'  as postura,
-       (dados->>'ronda')::int as ronda,
-       dados->>'atitude'  as atitude_outro,
-       (dados->>'ms')::int    as ms
-from public.eventos
-where tipo = 'opcao';
+create view public.escolhas with (security_invoker = true) as
+select o.sessao, o.codigo, o.versao, o.cenario, o.partida, o.ordem, o.momento,
+       (o.dados->>'ronda')::int as ronda,
+       o.dados->>'no'       as no,
+       o.dados->>'atitude'  as atitude_outro,
+       o.dados->>'texto'    as texto,
+       o.dados->>'postura'  as postura,
+       a.dados->'respostas'->((o.dados->>'ronda')::int)->>'achou' as achou,
+       (o.dados->>'ms')::int as ms
+from public.eventos o
+left join public.eventos a
+  on a.tipo = 'autoavaliacao' and a.sessao = o.sessao and a.partida = o.partida
+where o.tipo = 'opcao';
 revoke all on public.escolhas from anon, authenticated;
