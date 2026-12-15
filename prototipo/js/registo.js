@@ -4,7 +4,7 @@
 (function (global) {
   const SUPABASE_URL = 'https://yfmuhrnjsdzhrorwzwqu.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_xA2DRQtEYd1pnnKfmKvDSw_6nkZkvwv';   // chave pública, só permite inserir
-  const VERSAO = 'prototipo-conversa-2026-10-17';
+  const VERSAO = 'prototipo-rondas-2026-12-15f';
   const RESERVA = 'asclaras-registo-pendente';
 
   let ativo = false;

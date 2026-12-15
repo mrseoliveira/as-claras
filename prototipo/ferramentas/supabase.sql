@@ -35,13 +35,15 @@ grant insert on public.eventos to anon;
 revoke select, update, delete on public.eventos from anon, authenticated;
 
 -- Para analisar (no SQL Editor): uma linha por escolha, com a latência.
-create or replace view public.escolhas as
+-- As colunas mudaram a 15 dez 2026 (versão com rondas): apagar a vista antiga antes de a criar outra vez.
+drop view if exists public.escolhas;
+create view public.escolhas as
 select sessao, codigo, cenario, partida, ordem, momento,
        dados->>'no'       as no,
        dados->>'texto'    as texto,
        dados->>'postura'  as postura,
-       (dados->>'eu')::int    as raiva_eu,
-       (dados->>'outro')::int as raiva_outro,
+       (dados->>'ronda')::int as ronda,
+       dados->>'atitude'  as atitude_outro,
        (dados->>'ms')::int    as ms
 from public.eventos
 where tipo = 'opcao';

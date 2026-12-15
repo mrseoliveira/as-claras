@@ -393,20 +393,8 @@ a.pausa { text-decoration: none; display: inline-block; }
 .em-conversa .lado-cena, .em-conversa .lado-conversa { display: contents; }
 .em-conversa .intro-topo { grid-area: intro; margin: 0; }
 .em-conversa .palco { grid-area: palco; }
-.em-conversa .palco svg { max-height: 40vh; width: auto; max-width: 100%; display: block; margin: 0 auto; }
-.em-conversa .hud {
-  grid-area: hud;
-  grid-template-columns: auto minmax(60px, 1fr) auto auto;
-  gap: 6px 10px;
-}
-/* Um medidor por linha, com nomes, barras e valores alinhados em colunas, e a hora à direita */
-.em-conversa .medidor { display: contents; }
-.em-conversa .medidor-eu > * { grid-row: 1; }
-.em-conversa .medidor-outro > * { grid-row: 2; }
-.em-conversa .medidor-nome { grid-column: 1; justify-self: start; }
-.em-conversa .medidor-barra { grid-column: 2; transform: none; }
-.em-conversa .medidor-valor { grid-column: 3; }
-.em-conversa .hora { grid-column: 4; grid-row: 1 / span 2; align-self: center; order: 0; }
+.em-conversa .palco svg { max-height: 25vh; width: auto; max-width: 100%; display: block; margin: 0 auto; }
+.em-conversa .hud { grid-area: hud; display: block; min-height: 0; }
 .em-conversa .painel { grid-area: painel; align-self: start; max-height: 100%; }
 .em-conversa .conversa { grid-area: conversa; }
 .conversa {
@@ -473,11 +461,6 @@ a.pausa { text-decoration: none; display: inline-block; }
 }
 
 @media (max-width: 560px) {
-  .em-conversa .hud { grid-template-columns: minmax(0, 1fr) 72px auto; }
-  .em-conversa .medidor-nome { white-space: normal; font-size: 14px; }
-  .em-conversa .hora { grid-column: 1 / -1; grid-row: 1; justify-self: center; }
-  .em-conversa .medidor-eu > * { grid-row: 2; }
-  .em-conversa .medidor-outro > * { grid-row: 3; }
   body { font-size: 16px; }
   .hud { grid-template-columns: 1fr; gap: 10px; }
   .medidor-outro { flex-direction: row; }
@@ -492,4 +475,81 @@ a.pausa { text-decoration: none; display: inline-block; }
 @media (prefers-reduced-motion: reduce) {
   .vapor, .balao { animation: none; }
   .medidor-enchimento, .opcao, .pausa, .chip, .avancar, .tunel { transition: none; }
+}
+
+/* O que achaste e o que foi */
+.zona-passiva { background: #d5e3f7; }
+.zona-assertiva { background: #bfeae5; }
+.zona-passivo-agressiva { background: #ffd9ad; }
+.zona-agressiva { background: #ffadb9; }
+.etiqueta { display: inline-block; border: 3px solid var(--tinta); border-radius: 999px; padding: 1px 12px; font-size: 15px; font-weight: 600; white-space: nowrap; margin-left: 4px; }
+.palco:empty { display: none; }
+.palco-fim svg { box-shadow: none; max-width: 640px; }
+.fim-titulo:focus { outline: none; }
+.fim-titulo small { font-size: 16px; font-weight: 500; white-space: nowrap; margin-left: 6px; }
+.legenda { list-style: none; margin: 0 0 16px; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 20px; font-size: 16px; }
+.revisao { display: flex; flex-direction: column; gap: 12px; }
+.revisao p { margin: 0; }
+.minha { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
+.dele { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
+.dele .veredito { align-self: flex-end; }
+.marcas { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.marcas legend { font-size: 15px; font-weight: 600; padding: 0; margin-bottom: 6px; }
+.marca { display: inline-flex; align-items: center; gap: 8px; background: #fff; border: 3px solid var(--tinta); border-radius: 999px; padding: 4px 14px 4px 8px; font-size: 16px; font-weight: 500; cursor: pointer; }
+.marca input { width: 20px; height: 20px; margin: 0; accent-color: var(--roxo); cursor: pointer; }
+.marca:hover { background: var(--eu-suave); }
+.marca:has(:checked) { background: #e4dbf7; }
+.marca:has(:focus-visible) { outline: 4px solid var(--roxo); outline-offset: 2px; }
+.verificar { margin-top: 20px; }
+.veredito { align-self: flex-start; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; font-size: 16px; border: 3px solid #d9d3e4; border-radius: 14px; padding: 8px 12px; background: #fff; }
+.veredito.diferente { border-color: var(--coral); border-left-width: 10px; }
+
+/* Final */
+.bloco { margin: 26px 0; }
+.bloco h3 { margin: 0 0 10px; font-size: 22px; }
+.escapou { background: #ffe0e5; border: 3px solid var(--tinta); border-radius: 14px; padding: 12px 16px; }
+.escapou p:last-child { margin: 0; }
+.chip.ativo { background: var(--tinta); color: var(--eu); }
+
+
+/* As quatro respostas têm de caber num portátil sem scroll */
+.hud:empty { display: none; }
+.em-conversa .opcao { font-size: 16px; line-height: 1.3; padding: 7px 12px; border-width: 3px; }
+.em-conversa .opcoes { gap: 8px; margin-bottom: 4px; }
+.painel .vez-nota { margin: 0 0 10px !important; }
+.painel .msg p { margin: 0; }
+.fim-cena { margin-top: 14px !important; }
+@media (min-width: 1025px) {
+  .jogo.sem-conversa { grid-template-rows: auto auto; align-content: start; height: auto; grid-template-areas: "intro intro" "palco painel"; }
+  .sem-conversa .palco svg { max-height: none; }
+}
+@media (max-width: 1024px) {
+  .em-conversa .palco svg { max-height: 20vh; }
+  .em-conversa .painel { max-height: 50dvh; }
+}
+
+/* Conversa em ecrã largo: em cima a cena e a conversa, duas janelas iguais, em baixo a zona de responder a toda a largura.
+   A largura depende também da altura do ecrã, para tudo caber. A conversa tem scroll próprio. */
+@media (min-width: 1025px) {
+  .jogo.em-conversa:not(.sem-conversa) {
+    max-width: min(1500px, max(900px, calc((100dvh - 290px) * 2 * 960 / 520 + 50px)));
+    height: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    grid-template-areas: "palco conversa" "painel painel";
+  }
+  .em-conversa:not(.sem-conversa) .palco svg { width: 100%; max-height: none; box-shadow: none; }
+  .em-conversa:not(.sem-conversa) .conversa { contain: size; }
+  .em-conversa:not(.sem-conversa) .painel { align-self: stretch; max-height: none; }
+  .em-conversa:not(.sem-conversa) .painel { min-height: 190px; }
+  .em-conversa:not(.sem-conversa) .opcoes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+  .em-conversa:not(.sem-conversa) .opcao { font-size: 17px; padding: 9px 14px; }
+
+  /* Primeiro ecrã: a cena e as escolhas com a mesma medida das janelas da conversa */
+  .jogo.sem-conversa {
+    max-width: min(1500px, max(900px, calc((100dvh - 290px) * 2 * 960 / 520 + 50px)));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sem-conversa .palco svg { width: 100%; box-shadow: none; }
+  .sem-conversa .painel { align-self: stretch; max-height: none; }
 }

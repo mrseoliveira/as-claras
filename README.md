@@ -3,7 +3,7 @@
 Jogo sobre discordar, ouvir e lidar com a raiva em conversas difíceis. Versão para estudantes universitários, em desenvolvimento.
 
 - Jogo: `index.html`
-- Protótipo com a conversa em histórico, emoções no «E tu?» e registo anónimo das jogadas: `prototipo/index.html`
+- Protótipo: conversa de quatro rondas com reações sorteadas, autoavaliação das respostas no fim, mapa da conversa e registo anónimo das jogadas: `prototipo/index.html`
 - Curso de assertividade: `curso.html`
 - Mapa das pontuações (todas as respostas, posturas e efeitos): `ferramentas/mapa-pontuacoes.html`
 
